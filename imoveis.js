@@ -8,6 +8,21 @@
 */
 
 const IMOVEIS = [
+  // ===== T06383 - Comercial - Moema =====
+  {
+    "codigo": "T06383",
+    "fotos": 17,
+    "titulo": "Loja / Salão / Ponto Comercial para alugar, 326m² - Moema",
+    "negocio": "aluguel",
+    "tipo": "Comercial",
+    "regiao": "Zona Sul",
+    "bairro": "Moema",
+    "cidade": "São Paulo",
+    "area": 325.94, "quartos": 0, "suites": 0, "banheiros": 2, "vagas": 0,
+    "venda": 0, "aluguel": 40000.0, "condominio": 1178.54, "iptu": 920.7,
+    "descricao": "Loja comercial de 325,94 m² na Av. Cotovia, 671 – Loja 02, em uma das regiões mais valorizadas de Moema. São dois pavimentos ligados por escada interna, com 2 banheiros, espaço amplo e livre, caixilhos de vidro do piso ao teto, muita luz natural e vista para o jardim. Fachada com paisagismo e ótima visibilidade, em prédio novo com elevador acessível. Ideal para loja, showroom, clínica, escritório ou operação de serviços.",
+    "beneficios": ["Elevador", "Acesso para deficientes", "Jardim", "Escada", "Ambientes integrados", "Janela de alumínio", "Janela grande", "Laje", "Sala grande", "Ventilação natural", "Entrada de serviço", "Espaço verde"]
+  },
   // ===== 1OCO383 - Comercial - Cerqueira César =====
   {
     "codigo": "1OCO383",
