@@ -8,6 +8,21 @@
 */
 
 const IMOVEIS = [
+  // ===== CM1047 - Comercial - Vila Olímpia =====
+  {
+    "codigo": "CM1047",
+    "fotos": 22,
+    "titulo": "Loja de esquina 550 m² na Vila Olímpia | Av. Dr. Cardoso de Melo, 1047 | 3 pisos + rooftop | 7 vagas",
+    "negocio": "aluguel",
+    "tipo": "Comercial",
+    "regiao": "Zona Sul",
+    "bairro": "Vila Olímpia",
+    "cidade": "São Paulo",
+    "area": 550.0, "quartos": 0, "suites": 0, "banheiros": 5, "vagas": 7,
+    "venda": 0, "aluguel": 60000.0, "condominio": 0, "iptu": 6331.15,
+    "descricao": "Loja de esquina com 550 m² em 3 pisos + rooftop, na Vila Olímpia, para locação. Imóvel comercial de esquina (Av. Dr. Cardoso de Melo com Rua Alvorada), com fachada ampla e grande visibilidade. Ideal para restaurante, bar, clínica, escola, showroom, escritório ou outros negócios que busquem presença na Vila Olímpia. Áreas (total de 550 m² construídos, terreno de 340 m²): térreo 195 m², mezanino 160 m² e rooftop 195 m² (52 m² coberta + 143 m² descoberta). Imóvel independente, de esquina, com ambientes integrados e pé-direito alto, mezanino com escada de acesso, rooftop com terraço descoberto, janelas amplas, 5 banheiros (2 adaptados para PCD), acessibilidade para pessoas com deficiência e 7 vagas de estacionamento. Aluguel R$ 60.000,00/mês, condomínio isento, IPTU R$ 6.331,15/mês. Contrato de locação de 48 meses. Agende sua visita com a EVI Imóveis.",
+    "beneficios": ["Mezanino", "Escada", "Pé direito alto", "Ambientes integrados", "Janela grande", "Acesso para deficientes", "Estacionamento"]
+  },
   // ===== 94FSNT - Comercial - Pinheiros =====
   {
     "codigo": "94FSNT",
