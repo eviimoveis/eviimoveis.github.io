@@ -8,6 +8,21 @@
 */
 
 const IMOVEIS = [
+  // ===== 94FSNT - Comercial - Pinheiros =====
+  {
+    "codigo": "94FSNT",
+    "fotos": 16,
+    "titulo": "Loja 389 m² na Av. Rebouças, 990 – Pinheiros | Próxima à Oscar Freire | Térrea, vitrines e jardim",
+    "negocio": "aluguel",
+    "tipo": "Comercial",
+    "regiao": "Zona Oeste",
+    "bairro": "Pinheiros",
+    "cidade": "São Paulo",
+    "area": 389.0, "quartos": 0, "suites": 0, "banheiros": 2, "vagas": 1,
+    "venda": 0, "aluguel": 30000.0, "condominio": 640.82, "iptu": 3128.25,
+    "descricao": "Loja térrea de 389 m² na Avenida Rebouças, 990, em Pinheiros, a poucos passos da charmosa Rua Oscar Freire e da Estação Oscar Freire do Metrô (Linha 4-Amarela). Excelente oportunidade de locação comercial em uma das regiões mais valorizadas e movimentadas de São Paulo, com ótima visibilidade para a avenida, ideal para marcas e negócios que buscam endereço estratégico entre Pinheiros e os Jardins. Loja com acesso direto pela calçada e rampa de acesso, espaço amplo, flexível e com ambientes integrados, grandes panos de vidro e janelas grandes com muita luz natural e vista para os jardins internos do prédio, escada interna, 2 banheiros (1 adaptado para pessoas com deficiência) e 1 vaga de garagem PCD. Imóvel entregue sem acabamentos, com estrutura aparente, permitindo adaptar o espaço ao projeto e à identidade da sua marca. Ideal para boutique, cafeteria, restaurante, loja de conveniência, showroom, galeria, estúdio, clínica ou loja conceito (sujeito à regularização e às regras do condomínio e da prefeitura para o uso pretendido). A Linha 4-Amarela liga a região à Estação Paulista (integração com a Linha 2-Verde), ao Centro e à Estação Fradique Coutinho. Próximo também da Avenida Paulista, do Hospital das Clínicas e da Avenida Faria Lima. Agende sua visita.",
+    "beneficios": ["Ambientes integrados", "Escada", "Janela grande", "Acesso para deficientes"]
+  },
   // ===== CA0005 - Casa - Pinheiros =====
   {
     "codigo": "CA0005",
