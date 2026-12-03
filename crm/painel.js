@@ -281,11 +281,18 @@ function abaLeads() {
   listaLeads();
 }
 
+/* Telefone na busca: compara só os números (ignora parênteses, traço, espaço e o +55). */
+const numeroBusca = (t) => { const d = soDigitos(t); return d.length > 11 && d.startsWith("55") ? d.slice(2) : d; };
+const telefoneBate = (telefone, busca) => {
+  const d = numeroBusca(busca);
+  return d.length >= 4 && numeroBusca(telefone).includes(d);
+};
+
 function listaLeads() {
   const termo = semAcento(filtros.buscaLead);
   const itens = D.leads.filter((l) =>
     (!filtros.etapa || l.etapa === filtros.etapa) &&
-    (!termo || semAcento([l.nome, l.telefone, l.bairro1, l.bairro2, l.tipo, l.categoria, l.origem].join(" ")).includes(termo)));
+    (!termo || semAcento([l.nome, l.telefone, l.bairro1, l.bairro2, l.tipo, l.categoria, l.origem].join(" ")).includes(termo) || telefoneBate(l.telefone, filtros.buscaLead)));
   if (!itens.length) {
     $("lista").innerHTML = `<p class="vazio">${D.leads.length ? "Nenhum lead com esses filtros." : "Nenhum lead ainda. Envie o link de cadastro ou clique em “+ Novo lead”."}</p>`;
     return;
@@ -312,7 +319,7 @@ function listaLeads() {
 function abaCorretores() {
   $("conteudo").innerHTML = `
     <div class="crm-barra">
-      <input type="search" id="busca-corretor" placeholder="Buscar por nome, bairro, imobiliária..." value="${escapar(filtros.buscaCorretor)}">
+      <input type="search" id="busca-corretor" placeholder="Buscar por nome, telefone, bairro, imobiliária..." value="${escapar(filtros.buscaCorretor)}">
       <button class="botao botao--zap" data-acao="novo-corretor">+ Novo corretor</button>
     </div>
     <div id="lista"></div>`;
@@ -322,7 +329,7 @@ function abaCorretores() {
 function listaCorretores() {
   const termo = semAcento(filtros.buscaCorretor);
   const itens = D.corretores.filter((c) =>
-    !termo || semAcento([c.nome, c.telefone, c.imobiliaria, c.creci, ...todosBairros(c), ...(c.especialidades || [])].join(" ")).includes(termo));
+    !termo || semAcento([c.nome, c.telefone, c.imobiliaria, c.creci, ...todosBairros(c), ...(c.especialidades || [])].join(" ")).includes(termo) || telefoneBate(c.telefone, filtros.buscaCorretor));
   if (!itens.length) {
     $("lista").innerHTML = `<p class="vazio">${D.corretores.length ? "Nenhum corretor encontrado." : "Nenhum corretor ainda. Envie o link de cadastro ou clique em “+ Novo corretor”."}</p>`;
     return;
@@ -411,7 +418,7 @@ function listaEnvios() {
     const l = leadPorId(e.lead_id);
     if (semAcento([c?.nome, c?.imobiliaria, l?.nome].join(" ")).includes(termo)) return true;
     // Telefone: compara só os números, para achar com ou sem parênteses e traço.
-    return digitos.length >= 3 && soDigitos(c?.telefone).includes(digitos);
+    return digitos.length >= 3 && (soDigitos(c?.telefone).includes(digitos) || telefoneBate(c?.telefone, filtros.buscaEnvio));
   };
   const lista = D.envios.filter((e) => (!filtros.statusEnvio || e.status === filtros.statusEnvio) && bate(e))
     .sort((a, b) => (a.proxima_cobranca || "9999").localeCompare(b.proxima_cobranca || "9999"));
