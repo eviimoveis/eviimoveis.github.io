@@ -288,21 +288,12 @@ const telefoneBate = (telefone, busca) => {
   return d.length >= 4 && numeroBusca(telefone).includes(d);
 };
 
-function listaLeads() {
-  const termo = semAcento(filtros.buscaLead);
-  const itens = D.leads.filter((l) =>
-    (!filtros.etapa || l.etapa === filtros.etapa) &&
-    (!termo || semAcento([l.nome, l.telefone, l.bairro1, l.bairro2, l.tipo, l.categoria, l.origem].join(" ")).includes(termo) || telefoneBate(l.telefone, filtros.buscaLead)));
-  if (!itens.length) {
-    $("lista").innerHTML = `<p class="vazio">${D.leads.length ? "Nenhum lead com esses filtros." : "Nenhum lead ainda. Envie o link de cadastro ou clique em “+ Novo lead”."}</p>`;
-    return;
-  }
-  $("lista").innerHTML = `<div class="crm-tabela-wrap"><table class="crm-tabela">
-    <thead><tr><th>Cliente</th><th>Procura</th><th>Bairros</th><th>Valor máx.</th><th>Etapa</th><th>Enviado para</th><th>Entrada</th><th class="crm-col-mais"><span class="crm-so-leitor">Ações</span></th></tr></thead>
-    <tbody>${itens.map((l) => {
-      const env = enviosDoLead(l.id);
-      const nomes = env.map((e) => primeiroNome(corretorPorId(e.corretor_id)?.nome)).filter(Boolean);
-      return `<tr data-acao="abrir-lead" data-id="${l.id}" tabindex="0">
+let encerradosAbertos = false; // seção "Fechados, pausados e perdidos" aberta pelo usuário
+
+function linhaLead(l) {
+  const env = enviosDoLead(l.id);
+  const nomes = env.map((e) => primeiroNome(corretorPorId(e.corretor_id)?.nome)).filter(Boolean);
+  return `<tr data-acao="abrir-lead" data-id="${l.id}" tabindex="0">
         <td><strong>${escapar(l.nome)}</strong><small>${escapar(formatarTelefone(l.telefone))}</small></td>
         <td>${escapar(resumoLead(l))}<small>${escapar(l.categoria || "")}</small></td>
         <td>${escapar([l.bairro1, l.bairro2].filter(Boolean).join(" / ") || "—")}</td>
@@ -312,7 +303,35 @@ function listaLeads() {
         <td>${dataBR(l.criado_em)}<small>${escapar(l.origem || "")}</small></td>
         <td class="crm-col-mais">${botaoMais("lead", l.id, l.nome)}</td>
       </tr>`;
-    }).join("")}</tbody></table></div>`;
+}
+const tabelaLeads = (itens) => `<div class="crm-tabela-wrap"><table class="crm-tabela">
+    <thead><tr><th>Cliente</th><th>Procura</th><th>Bairros</th><th>Valor máx.</th><th>Etapa</th><th>Enviado para</th><th>Entrada</th><th class="crm-col-mais"><span class="crm-so-leitor">Ações</span></th></tr></thead>
+    <tbody>${itens.map(linhaLead).join("")}</tbody></table></div>`;
+
+function listaLeads() {
+  const termo = semAcento(filtros.buscaLead);
+  const itens = D.leads.filter((l) =>
+    (!filtros.etapa || l.etapa === filtros.etapa) &&
+    (!termo || semAcento([l.nome, l.telefone, l.bairro1, l.bairro2, l.tipo, l.categoria, l.origem].join(" ")).includes(termo) || telefoneBate(l.telefone, filtros.buscaLead)));
+  if (!itens.length) {
+    $("lista").innerHTML = `<p class="vazio">${D.leads.length ? "Nenhum lead com esses filtros." : "Nenhum lead ainda. Envie o link de cadastro ou clique em “+ Novo lead”."}</p>`;
+    return;
+  }
+  // Etapa escolhida no filtro: mostra direto, sem separar.
+  if (filtros.etapa) { $("lista").innerHTML = tabelaLeads(itens); return; }
+
+  const abertos = itens.filter((l) => !ETAPAS_FINAIS.includes(l.etapa));
+  const encerrados = itens.filter((l) => ETAPAS_FINAIS.includes(l.etapa))
+    .sort((a, b) => (a.criado_em < b.criado_em ? 1 : -1));
+  const abrir = encerradosAbertos || (termo && encerrados.length);
+  $("lista").innerHTML =
+    (abertos.length ? tabelaLeads(abertos) : `<p class="vazio">${termo ? "Nenhum lead em andamento com essa busca." : "Nenhum lead em andamento."}</p>`) +
+    (encerrados.length ? `<details class="crm-leads-encerrados"${abrir ? " open" : ""}>
+      <summary>Fechados, pausados e perdidos (${encerrados.length})</summary>
+      ${tabelaLeads(encerrados)}
+    </details>` : "");
+  const det = $("lista").querySelector(".crm-leads-encerrados");
+  if (det && !termo) det.addEventListener("toggle", () => { encerradosAbertos = det.open; });
 }
 
 /* ----- Corretores ----- */
