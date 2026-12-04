@@ -469,3 +469,8 @@ code { background: #efe6d2; }
 .crm-avaliar__op.ativa.crm-avaliar__op--regular { background: #fff1d6; border-color: #8a5a00; color: #8a5a00; }
 .crm-avaliar__op.ativa.crm-avaliar__op--nao-responde { background: #fde2e2; border-color: #a12626; color: #a12626; }
 .crm-sugestao--ruim { opacity: .75; }
+
+/* Leads encerrados, recolhidos no fim (como as concluídas das Tarefas) */
+.crm-leads-encerrados { margin-top: 18px; }
+.crm-leads-encerrados > summary { cursor: pointer; font-weight: 600; color: var(--azul); padding: 8px 0; }
+.crm-leads-encerrados .crm-tabela-wrap { margin-top: 6px; opacity: .85; }
