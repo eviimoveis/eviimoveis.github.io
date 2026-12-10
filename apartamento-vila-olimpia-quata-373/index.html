@@ -155,7 +155,8 @@ const WHATSAPP = "5511911297820";
 const fotos=[["hero","Sala e cozinha"],["sala2","Sala com varanda"],["sala3","Sala"],["quarto1","Dormitório"],["quarto2","Armários embutidos"],["wc","Banheiro"],["area","Área de serviço"],["piscina","Piscina"],["churras","Churrasqueira"],["jardim","Jardim"],["salao","Salão do prédio"],["hall","Hall do prédio"],["jogos","Salão de jogos"],["squash","Quadra de squash"]];
 const gal=document.getElementById('gal');
 document.getElementById('cnt').textContent=fotos.length;
-fotos.forEach(([f,c,w],i)=>{const b=document.createElement('button');if(w)b.className='wide'+(w==2?' wide2':'');b.setAttribute('aria-label','Ampliar foto: '+c);b.innerHTML=`<img loading="lazy" src="img/${f}.jpg" alt="${c}"><span class="cap">${c}</span>`;b.onclick=()=>open(i);gal.appendChild(b)});
+const secs={0:'APARTAMENTO',7:'ÁREA DE LAZER DO PRÉDIO'};
+fotos.forEach(([f,c,w],i)=>{if(secs[i]){const t=document.createElement('div');t.style.cssText='grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold-d);margin:'+(i?'14px':'0')+' 0 2px';t.textContent=secs[i];gal.appendChild(t)}const b=document.createElement('button');if(w)b.className='wide'+(w==2?' wide2':'');b.setAttribute('aria-label','Ampliar foto: '+c);b.innerHTML=`<img loading="lazy" src="img/${f}.jpg" alt="${c}"><span class="cap">${c}</span>`;b.onclick=()=>open(i);gal.appendChild(b)});
 const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');let cur=0;
 function show(){const [f,c]=fotos[cur];im.src=`img/${f}.jpg`;im.alt=c;cap.textContent=`${c} · ${cur+1}/${fotos.length}`}
 function open(i){cur=i;show();lb.classList.add('on')}
