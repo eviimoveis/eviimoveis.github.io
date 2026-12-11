@@ -547,7 +547,7 @@ function janelaLead(id) {
     return `<li class="crm-sugestao${env ? " crm-sugestao--atual" : ""}${ruim ? " crm-sugestao--ruim" : ""}">
       <span class="crm-rank">${i + 1}</span>
       <div>
-        <strong>${escapar(r.c.nome)}</strong> <span class="crm-score">${r.score} pts</span> ${avaliacaoDe(r.c) !== "Sem avaliação" ? seloAvaliacao(r.c) : ""}
+        <button type="button" class="crm-link-texto crm-sugestao__nome" data-acao="abrir-corretor-do-lead" data-id="${r.c.id}" data-lead="${l.id}" title="Ver a ficha do corretor">${escapar(r.c.nome)}</button> <span class="crm-score">${r.score} pts</span> ${avaliacaoDe(r.c) !== "Sem avaliação" ? seloAvaliacao(r.c) : ""}
         ${ruim ? '<small class="crm-pendente">⚠ Marcado como “Não responde”: envie só se não houver outro.</small>' : ""}
         <small>${escapar([r.c.bairro1, r.c.bairro2].filter(Boolean).join(" / "))}${r.c.imobiliaria ? " · " + escapar(r.c.imobiliaria) : ""}</small>
         ${r.notas.length ? `<small class="crm-nota-extra">↳ ${escapar(r.notas.join(" · "))}</small>` : ""}
@@ -642,15 +642,19 @@ function htmlClientesCompativeis(c) {
     ${lista.length > LIMITE ? `<button class="crm-link-texto" data-acao="ver-todos-clientes">${verTodosClientes ? `Mostrar só os ${LIMITE} melhores` : `Ver todos os ${lista.length} leads compatíveis`}</button>` : ""}`;
 }
 
+let voltarLead = null; // lead de onde a ficha do corretor foi aberta (para o botão "Voltar")
+
 function janelaCorretor(id) {
   const c = corretorPorId(id);
   if (!c) { fecharJanela(); return; }
   if (!aberto || aberto.tipo !== "corretor" || aberto.id !== id) verTodosClientes = false;
   aberto = { tipo: "corretor", id };
+  const leadDeOrigem = voltarLead && leadPorId(voltarLead);
   const envios = enviosDoCorretor(id);
   const extras = extrasDe(c);
   const zonas = [...new Set([...todosBairros(c).map(zonaDe), ...extras.zonas].filter(Boolean))].map((z) => NOME_ZONA[z]).join(" / ");
   abrirJanela(`<div class="crm-janela__corpo">
+    ${leadDeOrigem ? `<button type="button" class="crm-voltar-lead crm-link-texto" data-acao="voltar-lead">← Voltar para o lead ${escapar(leadDeOrigem.nome)}</button>` : ""}
     <header class="crm-janela__topo">
       <div><h2>${escapar(c.nome)}</h2><p>${selo(c.status)} ${seloAvaliacao(c)} · cadastrado em ${dataBR(c.criado_em)} · ${escapar(c.origem || "")}</p></div>
     </header>
@@ -768,7 +772,9 @@ const ACOES = {
   },
   "fechar": () => fecharJanela(),
   "abrir-lead": (b) => janelaLead(b.dataset.id),
-  "abrir-corretor": (b) => janelaCorretor(b.dataset.id),
+  "abrir-corretor": (b) => { voltarLead = null; janelaCorretor(b.dataset.id); },
+  "abrir-corretor-do-lead": (b) => { voltarLead = b.dataset.lead; janelaCorretor(b.dataset.id); },
+  "voltar-lead": () => { const id = voltarLead; voltarLead = null; janelaLead(id); },
   "novo-lead": () => { aberto = null; janelaForm("lead"); },
   "novo-corretor": () => { aberto = null; janelaForm("corretor"); },
   "editar-lead": () => janelaForm("lead", leadPorId(aberto.id)),

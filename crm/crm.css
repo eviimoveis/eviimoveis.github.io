@@ -474,3 +474,8 @@ code { background: #efe6d2; }
 .crm-leads-encerrados { margin-top: 18px; }
 .crm-leads-encerrados > summary { cursor: pointer; font-weight: 600; color: var(--azul); padding: 8px 0; }
 .crm-leads-encerrados .crm-tabela-wrap { margin-top: 6px; opacity: .85; }
+
+/* Nome do corretor clicável na lista de match e botão de voltar ao lead */
+.crm-sugestao__nome { font-weight: 700; color: var(--texto); text-decoration: underline; text-decoration-color: var(--borda); text-underline-offset: 3px; text-align: left; }
+.crm-sugestao__nome:hover { color: var(--azul-claro); text-decoration-color: currentColor; }
+.crm-voltar-lead { display: block; text-align: left; margin: 0 48px 10px 0; font-size: .9rem; }
