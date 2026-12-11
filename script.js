@@ -405,8 +405,31 @@ async function aplicarInativos() {
   }
 }
 
+/* ---------- Edições feitas pelo administrador (arquivo edicoes.json) ----------
+   Formato: { "CODIGO": { "aluguel": 5000, "titulo": "..." } }. Sobrepõe os dados de imoveis.js. */
+const CAMPOS_EDITAVEIS = ["titulo", "negocio", "venda", "aluguel", "condominio", "iptu", "area", "quartos", "banheiros", "vagas", "descricao"];
+// Aplica as edições num imóvel e devolve os valores originais (para poder desfazer)
+window.aplicarEdicoesNoImovel = function (i, ed) {
+  const original = {};
+  CAMPOS_EDITAVEIS.forEach((c) => { original[c] = i[c]; });
+  if (ed) CAMPOS_EDITAVEIS.forEach((c) => { if (c in ed) i[c] = ed[c]; });
+  return original;
+};
+async function aplicarEdicoes() {
+  let edicoes = null;
+  if (window.EVI_ADMIN && window.EVI_ADMIN.ativo) edicoes = window.EVI_ADMIN.edicoes;
+  if (!edicoes) {
+    try {
+      const resp = await fetch("edicoes.json", { cache: "no-store" });
+      edicoes = resp.ok ? await resp.json() : {};
+    } catch (e) { edicoes = {}; }
+  }
+  IMOVEIS.forEach((i) => { i._original = window.aplicarEdicoesNoImovel(i, edicoes[String(i.codigo).toUpperCase()]); });
+}
+
 async function iniciar() {
   await aplicarInativos();
+  await aplicarEdicoes();
   montarFiltros();
   $("campo-valor-de").classList.remove("oculto");
   renderizar();

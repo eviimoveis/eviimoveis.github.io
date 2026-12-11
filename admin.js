@@ -5,8 +5,23 @@
 (function () {
   const REPO = "eviimoveis/eviimoveis.github.io";
   const BRANCH = "claude/funny-noether-tbkdch";
-  const ARQUIVO = "inativos.txt";
-  const API = `https://api.github.com/repos/${REPO}/contents/${ARQUIVO}`;
+  const API_BASE = `https://api.github.com/repos/${REPO}/contents/`;
+  const ARQ_INATIVOS = "inativos.txt";
+  const ARQ_EDICOES = "edicoes.json";
+  // Campos que o administrador pode editar pelo botão "Editar"
+  const CAMPOS = [
+    { id: "titulo", rotulo: "Título", tipo: "texto" },
+    { id: "negocio", rotulo: "Negócio", tipo: "opcoes", opcoes: [["venda", "Venda"], ["aluguel", "Aluguel"], ["ambos", "Aluguel/Venda"]] },
+    { id: "venda", rotulo: "Preço de venda (R$)", tipo: "numero" },
+    { id: "aluguel", rotulo: "Aluguel por mês (R$)", tipo: "numero" },
+    { id: "condominio", rotulo: "Condomínio (R$)", tipo: "numero" },
+    { id: "iptu", rotulo: "IPTU (R$)", tipo: "numero" },
+    { id: "area", rotulo: "Área (m²)", tipo: "numero" },
+    { id: "quartos", rotulo: "Quartos", tipo: "numero" },
+    { id: "banheiros", rotulo: "Banheiros", tipo: "numero" },
+    { id: "vagas", rotulo: "Vagas", tipo: "numero" },
+    { id: "descricao", rotulo: "Descrição", tipo: "textoLongo" },
+  ];
   const CHAVE_LS = "evi_admin_chave";
 
   const lerChave = () => { try { return localStorage.getItem(CHAVE_LS) || ""; } catch (e) { return ""; } };
@@ -20,16 +35,20 @@
     inativos: new Set(),
     sha: null,
     cabecalho: "",
+    edicoes: {},
+    shaEdicoes: null,
   };
   window.EVI_ADMIN = admin;
 
-  async function api(metodo, corpo) {
-    const resp = await fetch(metodo === "GET" ? `${API}?ref=${encodeURIComponent(BRANCH)}&t=${Date.now()}` : API, {
+  async function api(metodo, corpo, arquivo = ARQ_INATIVOS, permitir404 = false) {
+    const url = API_BASE + arquivo;
+    const resp = await fetch(metodo === "GET" ? `${url}?ref=${encodeURIComponent(BRANCH)}&t=${Date.now()}` : url, {
       method: metodo,
       headers: { Authorization: `Bearer ${lerChave()}`, Accept: "application/vnd.github+json" },
       body: corpo ? JSON.stringify(corpo) : undefined,
     });
     if (resp.status === 401 || resp.status === 403) throw new Error("chave");
+    if (resp.status === 404 && permitir404) return null;
     if (!resp.ok) throw new Error("http " + resp.status);
     return resp.json();
   }
@@ -44,6 +63,21 @@
     admin.inativos = new Set(linhas.map((l) => l.replace(/#.*/, "").trim().toUpperCase()).filter(Boolean));
   }
 
+  async function carregarEdicoes() {
+    const dados = await api("GET", null, ARQ_EDICOES, true);
+    admin.shaEdicoes = dados ? dados.sha : null;
+    try { admin.edicoes = dados ? JSON.parse(b64ParaTexto(dados.content) || "{}") : {}; }
+    catch (e) { admin.edicoes = {}; }
+  }
+
+  async function gravarEdicoes(mensagem) {
+    const texto = JSON.stringify(admin.edicoes, null, 2) + "\n";
+    const corpo = { message: mensagem, content: textoParaB64(texto), branch: BRANCH };
+    if (admin.shaEdicoes) corpo.sha = admin.shaEdicoes;
+    const r = await api("PUT", corpo, ARQ_EDICOES);
+    admin.shaEdicoes = r.content.sha;
+  }
+
   async function gravarLista(mensagem) {
     const corpo = (admin.cabecalho ? admin.cabecalho + "\n" : "") + [...admin.inativos].sort().join("\n") + "\n";
     const r = await api("PUT", { message: mensagem, content: textoParaB64(corpo), sha: admin.sha, branch: BRANCH });
@@ -56,6 +90,7 @@
     if (!admin.ativo) return null;
     try {
       await carregarLista();
+      await carregarEdicoes();
       mostrarBarra();
       return admin.inativos;
     } catch (e) {
@@ -79,6 +114,11 @@
       ? `<span class="admin-card__selo">INATIVO</span><button class="admin-card__botao admin-card__botao--reativar">Reativar</button>`
       : `<span class="admin-card__selo admin-card__selo--ativo">Ativo</span><button class="admin-card__botao">Inativar</button>`;
     barra.querySelector("button").onclick = (e) => alternar(e.currentTarget, i);
+    const editar = document.createElement("button");
+    editar.className = "admin-card__botao admin-card__botao--editar";
+    editar.textContent = "Editar";
+    editar.onclick = () => abrirEditor(i);
+    barra.querySelector("button").before(editar);
     card.prepend(barra);
   };
 
@@ -109,6 +149,90 @@
     }
     renderizar();
     atualizarBarra();
+  }
+
+  /* ---------- Editor de dados do imóvel ---------- */
+  const escHtml = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function abrirEditor(i) {
+    const cod = String(i.codigo).toUpperCase();
+    const original = i._original || {};
+    const d = document.createElement("dialog");
+    d.className = "admin-editor";
+    const campo = (c) => {
+      const v = i[c.id] ?? "";
+      const id = `ed-${c.id}`;
+      if (c.tipo === "opcoes") return `<label for="${id}">${c.rotulo}<select id="${id}">${c.opcoes.map(([val, nome]) => `<option value="${val}"${v === val ? " selected" : ""}>${nome}</option>`).join("")}</select></label>`;
+      if (c.tipo === "textoLongo") return `<label for="${id}" class="admin-editor__largo">${c.rotulo}<textarea id="${id}" rows="6">${escHtml(v)}</textarea></label>`;
+      if (c.tipo === "numero") return `<label for="${id}">${c.rotulo}<input id="${id}" type="number" min="0" step="any" inputmode="decimal" value="${escHtml(v)}"></label>`;
+      return `<label for="${id}" class="admin-editor__largo">${c.rotulo}<input id="${id}" type="text" value="${escHtml(v)}"></label>`;
+    };
+    const temEdicoes = !!admin.edicoes[cod];
+    d.innerHTML = `
+      <form method="dialog" class="admin-editor__form">
+        <h2>Editar ${escHtml(cod)}</h2>
+        <p class="admin-editor__dica">Deixe o número em 0 para não mostrar (ex.: sem condomínio). Valores sem ponto: 1850000.</p>
+        <div class="admin-editor__campos">${CAMPOS.map(campo).join("")}</div>
+        <div class="admin-editor__acoes">
+          ${temEdicoes ? `<button type="button" class="botao botao--detalhes admin-editor__desfazer">Desfazer edições</button>` : ""}
+          <span class="admin-editor__espaco"></span>
+          <button type="button" class="botao botao--detalhes admin-editor__cancelar">Cancelar</button>
+          <button type="submit" class="botao botao--whats admin-editor__salvar">Salvar</button>
+        </div>
+      </form>`;
+    document.body.append(d);
+    d.showModal();
+    const fechar = () => { d.close(); d.remove(); };
+    d.querySelector(".admin-editor__cancelar").onclick = fechar;
+    const desfazer = d.querySelector(".admin-editor__desfazer");
+    if (desfazer) desfazer.onclick = () => salvarEdicao(i, null, d, fechar);
+    d.querySelector("form").onsubmit = (e) => {
+      e.preventDefault();
+      const mudancas = {};
+      CAMPOS.forEach((c) => {
+        const el = d.querySelector(`#ed-${c.id}`);
+        let v = el.value;
+        if (c.tipo === "numero") v = v === "" ? 0 : Number(v);
+        else v = v.trim();
+        const base = c.id in original ? original[c.id] : i[c.id];
+        if (v !== base && !(c.tipo === "numero" && Number(base || 0) === v)) mudancas[c.id] = v;
+      });
+      salvarEdicao(i, mudancas, d, fechar);
+    };
+  }
+
+  async function salvarEdicao(i, mudancas, d, fechar) {
+    const cod = String(i.codigo).toUpperCase();
+    const botao = d.querySelector(".admin-editor__salvar");
+    botao.disabled = true; botao.textContent = "Salvando…";
+    const anterior = admin.edicoes[cod];
+    const mensagem = `${mudancas ? "Edita" : "Desfaz edições de"} ${cod} pelo site`;
+    const aplicarNaLista = () => {
+      if (mudancas && Object.keys(mudancas).length) admin.edicoes[cod] = mudancas;
+      else delete admin.edicoes[cod];
+    };
+    try {
+      aplicarNaLista();
+      try { await gravarEdicoes(mensagem); }
+      catch (e) {
+        if (e.message === "chave") throw e;
+        await carregarEdicoes(); // alguém mudou o arquivo no meio: recarrega e tenta de novo
+        aplicarNaLista();
+        await gravarEdicoes(mensagem);
+      }
+      // mostra a mudança na tela na hora
+      if (i._original) Object.assign(i, i._original);
+      i._original = window.aplicarEdicoesNoImovel(i, admin.edicoes[cod]);
+      fechar();
+      renderizar();
+      aviso(`${cod} salvo. A mudança aparece para os clientes em 1 a 2 minutos.`);
+    } catch (e) {
+      if (anterior) admin.edicoes[cod] = anterior; else delete admin.edicoes[cod];
+      botao.disabled = false; botao.textContent = "Salvar";
+      aviso(e.message === "chave"
+        ? "A chave não tem permissão para salvar. Gere uma nova chave e entre de novo com #admin."
+        : "Não consegui salvar. Confira a internet e tente de novo.");
+    }
   }
 
   /* ---------- Interface ---------- */
