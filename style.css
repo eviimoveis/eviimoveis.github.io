@@ -302,3 +302,23 @@ a { color: inherit; text-decoration: none; }
 .admin-login input { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--borda); border-radius: 8px; margin-bottom: 8px; }
 .admin-login__erro { color: #b42318 !important; }
 .admin-login__acoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+
+/* Animações: cada palavra do título sobe de dentro de uma "janela" */
+.anim-palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.anim-palavra > span { display: inline-block; }
+
+/* Brilho que passa pelo botão "Tenho interesse" na janela do imóvel */
+.detalhe__corpo .botao--whats { position: relative; overflow: hidden; }
+.anim-brilho {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 30%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: translateX(-150%);
+}
+/* Barra fixa com preço e WhatsApp na janela do imóvel */
+.detalhe-barra {
+  position: sticky; bottom: 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #fff; border-top: 1px solid var(--borda); box-shadow: 0 -6px 18px rgba(15,42,68,.12);
+  padding: 10px 22px; visibility: hidden;
+}
+.detalhe-barra__preco { font-weight: 800; color: var(--texto); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.detalhe-barra .botao { padding: 10px 18px; flex-shrink: 0; }
