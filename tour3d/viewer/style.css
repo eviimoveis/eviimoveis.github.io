@@ -25,8 +25,8 @@ html,body{margin:0;height:100%;background:#0d0d0f;color:var(--fg);overflow:hidde
 
 .panel{position:fixed;z-index:6;border-radius:var(--radius);padding:10px}
 #rooms{bottom:72px;left:50%;transform:translateX(-50%);max-width:min(860px,94vw);max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
-#rooms h4{margin:2px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;opacity:.7}
-#rooms .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+#rooms h4{flex-shrink:0;margin:2px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;opacity:.7}
+#rooms .row{flex-shrink:0;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 #rooms button{flex:0 0 auto;border:2px solid transparent;border-radius:10px;padding:0;background:#222;cursor:pointer;overflow:hidden;width:120px;height:78px;position:relative;color:#fff}
 #rooms button img{width:100%;height:100%;object-fit:cover;display:block}
 #rooms button span{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:3px 6px;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left}
