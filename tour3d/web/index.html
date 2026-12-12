@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour3D — gerador de tours de imóveis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◐</span> Tour3D <small>tours virtuais de imóveis</small></div>
+  <div id="hw" class="hw"></div>
+</header>
+<main>
+  <aside>
+    <form id="new">
+      <input id="new-name" placeholder="Nome ou código do imóvel" required>
+      <button>Novo tour</button>
+    </form>
+    <ul id="projects"></ul>
+  </aside>
+
+  <section id="empty" class="card center">
+    <h2>Crie um tour em 3 passos</h2>
+    <ol class="steps"><li>Envie fotos, panoramas 360° ou um vídeo do imóvel</li><li>Clique em <b>Gerar tour</b> — a modalidade é escolhida automaticamente</li><li>Copie o código e cole no anúncio</li></ol>
+  </section>
+
+  <section id="project" class="hidden">
+    <div class="phead">
+      <h2 id="p-name"></h2>
+      <button class="ghost danger" id="p-del">Excluir</button>
+    </div>
+
+    <div class="card">
+      <h3>1. Material do imóvel</h3>
+      <label id="drop" class="drop">
+        <input id="file" type="file" multiple accept="image/*,video/*,.heic,.heif">
+        <b>Arraste fotos, panoramas 360° ou vídeos aqui</b>
+        <span>ou clique para escolher · JPG, PNG, HEIC, MP4, MOV</span>
+        <div class="bar"><i id="up-bar"></i></div>
+      </label>
+      <div id="files" class="files"></div>
+    </div>
+
+    <div class="card" id="analysis-card">
+      <h3>2. Análise automática</h3>
+      <div id="modes" class="modes"></div>
+      <div id="issues"></div>
+      <div class="row">
+        <label>Modalidade <select id="mode"><option value="auto">Automática (recomendada)</option><option value="1">1 · Tour fotográfico</option><option value="2">2 · Tour 360°</option><option value="3">3 · Tour 3D real</option></select></label>
+        <label>Qualidade 3D <select id="quality"><option value="auto">Automática (pelo hardware)</option><option value="fast">Rápida (CPU)</option><option value="high">Alta (requer GPU)</option></select></label>
+        <button id="build" class="primary">Gerar tour</button>
+      </div>
+      <div id="progress" class="hidden">
+        <div class="bar big"><i id="pr-bar"></i></div>
+        <div id="pr-text" class="muted"></div>
+        <details><summary>Registro do processamento</summary><pre id="log"></pre></details>
+      </div>
+    </div>
+
+    <div class="card hidden" id="result">
+      <h3>3. Tour pronto</h3>
+      <div id="report" class="report"></div>
+      <div class="preview-wrap">
+        <iframe id="preview" title="Prévia do tour" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe>
+        <div class="row">
+          <label class="switch"><input type="checkbox" id="edit"> Modo edição (pontos, nomes dos ambientes)</label>
+          <a id="open" class="ghost" target="_blank">Abrir em nova aba ↗</a>
+        </div>
+      </div>
+      <div id="qa"></div>
+      <h4>Incorporar no anúncio</h4>
+      <p class="muted">1) Baixe o pacote e hospede a pasta no seu site (ou use “Publicar no site”). 2) Cole o código onde o tour deve aparecer.</p>
+      <textarea id="embed" readonly rows="3"></textarea>
+      <div class="row">
+        <button id="copy">Copiar código</button>
+        <a id="zip" class="button">Baixar pacote (.zip)</a>
+        <button id="publish" class="ghost">Publicar no site (pasta tours/)</button>
+      </div>
+      <div id="pub-msg" class="muted"></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

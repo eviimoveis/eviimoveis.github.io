@@ -1,0 +1,14 @@
+# Núcleo (todos gratuitos e de código aberto)
+numpy>=2.0
+pillow>=10
+opencv-python-headless>=4.9
+scipy>=1.11
+pycolmap>=4.0          # COLMAP/GLOMAP: fotogrametria (BSD)
+torch>=2.3             # treino do Gaussian Splatting (CPU, CUDA, MPS ou ROCm)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+# Opcionais
+transformers>=4.45     # profundidade (Depth Anything V2 Small) para paralaxe no Modo 1
+# gsplat>=1.4          # só com NVIDIA/CUDA: treino ~50-100x mais rápido
+# pillow-heif          # fotos HEIC do iPhone
