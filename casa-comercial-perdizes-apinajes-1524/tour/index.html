@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tour virtual</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/",
+  "@sparkjsdev/spark": "./vendor/spark.module.js"
+} }
+</script>
+<script src="vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hotspots"></div>
+
+<header class="bar top">
+  <div class="badge" id="badge" title="">…</div>
+  <div class="title" id="scene-title"></div>
+</header>
+
+<div class="bar bottom">
+  <button class="btn" id="btn-rooms" aria-label="Ambientes"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Ambientes</span></button>
+  <button class="btn hidden" id="btn-doll" aria-label="Visão geral"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zm-8 9.5 8 4 8-4M4 16l8 4 8-4"/></svg><span>Visão geral</span></button>
+  <button class="btn" id="btn-help" aria-label="Ajuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></svg></button>
+  <button class="btn" id="btn-fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</div>
+
+<nav id="rooms" class="panel hidden"></nav>
+<div id="help" class="panel hidden"></div>
+<div id="editbar" class="hidden"></div>
+
+<div id="loader"><div class="ring"></div><div id="loader-text">Carregando…</div><div class="progress"><i id="loader-bar"></i></div></div>
+<div id="fade"></div>
+<div id="error" class="hidden"></div>
+
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
