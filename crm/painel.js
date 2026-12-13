@@ -124,8 +124,8 @@ const textoCobranca = (corretor, lead) =>
 function extrasDe(c) {
   const principais = [c.bairro1, c.bairro2].map(semAcento);
   const novo = (lista, ja = []) => [...new Set(lista.filter(Boolean))].filter((b) => !principais.includes(semAcento(b)) && !ja.map(semAcento).includes(semAcento(b)));
-  const marcados = novo([c.bairro3, ...(c.outros_bairros || [])]);
-  const citados = novo(bairrosCitados(c.observacoes), marcados);
+  const marcados = novo([c.bairro3, ...(c.outros_bairros || [])].flatMap(separarBairros));
+  const citados = novo(bairrosCitados(expandirAbreviacoes(c.observacoes)), marcados);
   return { marcados, citados, zonas: zonasCitadas(c.observacoes) };
 }
 const todosBairros = (c) => { const x = extrasDe(c); return [...new Set([c.bairro1, c.bairro2, ...x.marcados, ...x.citados].filter(Boolean))]; };
