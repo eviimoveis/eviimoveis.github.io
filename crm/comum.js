@@ -83,7 +83,7 @@ const ECONOMICO = { locacao: 2500, compra: 400000 };      // até estes valores 
 */
 const CAMPOS_CORRETOR = [
   { id: "nome", rotulo: "Nome completo", tipo: "text", obrig: true, max: 120 },
-  { id: "telefone", rotulo: "WhatsApp (com DDD)", tipo: "tel", obrig: true, dica: "(11) 91234-5678" },
+  { id: "telefone", rotulo: "WhatsApp (com DDD)", tipo: "tel", obrig: true, dica: "Exemplo: (11) 91234-5678" },
   { id: "email", rotulo: "E-mail", tipo: "email", obrig: true, soPublico: true, max: 160 },
   { id: "imobiliaria", rotulo: "Imobiliária (caso tenha)", tipo: "text", max: 120 },
   { id: "site", rotulo: "Site da imobiliária ou perfil profissional", tipo: "text", max: 200 },
@@ -105,7 +105,7 @@ const CAMPOS_CORRETOR = [
 
 const CAMPOS_LEAD = [
   { id: "nome", rotulo: "Nome completo", tipo: "text", obrig: true, max: 120 },
-  { id: "telefone", rotulo: "WhatsApp (com DDD)", tipo: "tel", obrig: true, dica: "(11) 91234-5678" },
+  { id: "telefone", rotulo: "WhatsApp (com DDD)", tipo: "tel", obrig: true, dica: "Exemplo: (11) 91234-5678" },
   { id: "operacao", rotulo: "O que você procura?", tipo: "select", opcoes: ["Locação", "Compra", "Compra ou locação"], obrig: true, vazio: "Selecione" },
   { id: "valor_locacao", rotulo: "Valor máximo do pacote (aluguel + IPTU)", tipo: "dinheiro", obrig: true, dica: "Ex.: 5.000",
     se: { campo: "operacao", valores: ["Locação", "Compra ou locação"] } },
