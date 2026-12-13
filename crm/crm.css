@@ -479,3 +479,6 @@ code { background: #efe6d2; }
 .crm-sugestao__nome { font-weight: 700; color: var(--texto); text-decoration: none; text-align: left; }
 .crm-sugestao__nome:hover, .crm-sugestao__nome:focus-visible { color: var(--azul-claro); text-decoration: none; }
 .crm-voltar-lead { display: block; text-align: left; margin: 0 48px 10px 0; font-size: .9rem; }
+
+/* Telefone: o exemplo some assim que a pessoa toca no campo */
+input[type=tel]:focus::placeholder { color: transparent; }
