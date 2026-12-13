@@ -82,7 +82,7 @@ footer small{display:block;letter-spacing:3px;color:var(--gold);font-weight:700;
 <header class="top"><div class="brand">EVI Imóveis</div><div class="tag">PARA ALUGAR</div></header>
 <main class="wrap">
 <div class="hero" data-open="0" role="button" tabindex="0" aria-label="Ver fotos em tela cheia">
-<img src="img/g1.jpg" alt="Sala e cozinha">
+<img src="img/p1.jpg" alt="Sala e cozinha">
 <div class="grad"></div>
 <div class="count"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span id="cnt"></span> fotos</div>
 <div class="txt">
@@ -107,7 +107,7 @@ footer small{display:block;letter-spacing:3px;color:var(--gold);font-weight:700;
 <p>Apartamento mobiliado de 77 m², com projeto moderno e marcenaria de qualidade em todos os ambientes. Cozinha integrada à sala e à varanda, sol da manhã e vista, em andar alto. 2 dormitórios (1 suíte), 2 banheiros e 2 vagas de garagem.</p>
 <div class="chips"><span class="chip">Mobiliado</span><span class="chip">2 dormitórios (1 suíte)</span><span class="chip">2 banheiros</span><span class="chip">2 vagas</span><span class="chip">Marcenaria projetada</span><span class="chip">Cozinha integrada</span><span class="chip">Varanda</span><span class="chip">Sol da manhã</span><span class="chip">Andar alto com vista</span></div>
 <h2 style="margin-top:22px">LAZER DO PRÉDIO</h2>
-<div class="chips"><span class="chip">Piscina interna aquecida</span><span class="chip">Piscina externa</span><span class="chip">Home office</span><span class="chip">Espaço coworking</span><span class="chip">Pilates</span><span class="chip">Salão de festas</span><span class="chip">Espaço gourmet</span><span class="chip">Churrasqueiras</span></div>
+<div class="chips"><span class="chip">Piscina interna aquecida</span><span class="chip">Piscina externa</span><span class="chip">Home office</span><span class="chip">Espaço coworking</span><span class="chip">Pilates</span><span class="chip">Salão de festas</span><span class="chip">Espaço gourmet</span><span class="chip">Churrasqueiras</span><span class="chip">Lavanderia</span><span class="chip">Brinquedoteca</span></div>
 </div>
 <div class="prices">
 <h2 style="color:var(--gold)">VALORES</h2>
@@ -154,10 +154,10 @@ footer small{display:block;letter-spacing:3px;color:var(--gold);font-weight:700;
 
 <script>
 const WHATSAPP = "5511911297820";
-const fotos=[["g1","Sala e cozinha"],["g2","Sala e varanda"],["g3","Sala"],["g4","Sala"],["g5","Sala e jantar"],["g6","Entrada"],["g7","Cozinha"],["g8","Cozinha"],["g9","Cozinha"],["g10","Cozinha"],["g11","Cozinha"],["g12","Área de serviço"],["g13","Varanda"],["g14","Vista da varanda"],["g15","Dormitório"],["g16","Dormitório 2"],["g17","Dormitório 2"],["g18","Banheiro"]];
+const fotos=[["p1","Sala e cozinha"],["p2","Sala e varanda"],["p3","Sala"],["p4","Sala"],["p5","Sala e jantar"],["p6","Entrada"],["p7","Cozinha"],["p8","Cozinha"],["p9","Cozinha"],["p10","Cozinha"],["p11","Cozinha"],["p12","Área de serviço"],["p13","Varanda"],["p14","Vista da varanda"],["p15","Dormitório"],["p16","Dormitório 2"],["p17","Dormitório 2"],["p18","Dormitório"],["p19","Banheiro"],["p20","Banheiro 2"],["p21","Lavanderia do prédio"],["p22","Espaço gourmet"],["p23","Brinquedoteca"],["p24","Piscina externa"],["p25","Piscina interna"]];
 const gal=document.getElementById('gal');
 document.getElementById('cnt').textContent=fotos.length;
-const secs={0:'Sala',6:'Cozinha',12:'Varanda',14:'Dormitórios',17:'Banheiro'};
+const secs={0:'Sala',6:'Cozinha',12:'Varanda',14:'Dormitórios',18:'Banheiro',20:'Áreas do prédio'};
 fotos.forEach(([f,c,w],i)=>{if(secs[i]){const t=document.createElement('div');t.style.cssText='grid-column:1/-1;font-family:"DM Serif Display",serif;font-size:24px;color:var(--g);border-bottom:2px solid var(--gold);padding-bottom:6px;margin:'+(i?'26px':'4px')+' 0 6px';t.textContent=secs[i];gal.appendChild(t)}const b=document.createElement('button');if(w)b.className='wide'+(w==2?' wide2':'');b.setAttribute('aria-label','Ampliar foto: '+c);b.innerHTML=`<img loading="lazy" src="img/${f}.jpg" alt="${c}"><span class="cap">${c}</span>`;b.onclick=()=>open(i);gal.appendChild(b)});
 const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');let cur=0;
 function show(){const [f,c]=fotos[cur];im.src=`img/${f}.jpg`;im.alt=c;cap.textContent=`${c} · ${cur+1}/${fotos.length}`}
