@@ -166,6 +166,26 @@ function bairrosCitados(texto) {
   }
   return achados;
 }
+/* Abreviações comuns: "Jd Paulista", "Vl. Madalena", "Sta Cecília", "Chac. Klabin" */
+const expandirAbreviacoes = (texto) => String(texto ?? "")
+  .replace(/\bjd\.?\s*/gi, "Jardim ").replace(/\bjds\.?\s*/gi, "Jardins ")
+  .replace(/\bvl\.?\s*/gi, "Vila ").replace(/\bsta\.?\s+/gi, "Santa ").replace(/\bsto\.?\s+/gi, "Santo ")
+  .replace(/\bch(ac)?\.\s*/gi, "Chácara ").replace(/\bpq\.?\s+/gi, "Parque ");
+/*
+  Um item de "outros bairros" pode vir como texto livre numa linha só
+  ("Chacara Santo Antonio, Vila Olimpia. Morumbi, Panamby, Jd Paulista").
+  Se o item não é um bairro conhecido, separa e devolve os bairros reconhecidos;
+  se nada for reconhecido, mantém o texto como está.
+*/
+function separarBairros(item) {
+  if (!item) return [];
+  if (zonaDe(item)) return [item];
+  const expandido = expandirAbreviacoes(item);
+  if (zonaDe(expandido)) return [TODOS_BAIRROS.find((b) => semAcento(b) === semAcento(expandido)) || expandido];
+  const achados = bairrosCitados(expandido);
+  return achados.length ? achados : [item];
+}
+
 /* Zonas citadas por extenso ou pela sigla: "toda a Zona Oeste", "Zonas Oeste e Norte", "ZS". */
 function zonasCitadas(texto) {
   const t = " " + semAcento(texto) + " ";
