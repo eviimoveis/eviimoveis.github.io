@@ -6,6 +6,7 @@
 # Exemplo (sem o # na frente para valer):
 # LO003
 1EBVSNT
+AP0001
 CA0003
 CA0005
 GA00001
