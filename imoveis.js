@@ -8,6 +8,36 @@
 */
 
 const IMOVEIS = [
+  // ===== 19FVSNT - Comercial - Jardim Paulista =====
+  {
+    "codigo": "19FVSNT",
+    "fotos": 4,
+    "titulo": "LOJA B - Loja de rua 180m² na Alameda Campinas, Jardim Paulista, a 2 quadras da Av. Paulista",
+    "negocio": "aluguel",
+    "tipo": "Comercial",
+    "regiao": "Zona Oeste",
+    "bairro": "Jardim Paulista",
+    "cidade": "São Paulo",
+    "area": 180.0, "quartos": 0, "suites": 0, "banheiros": 3, "vagas": 0,
+    "venda": 0, "aluguel": 25000.0, "condominio": 450.0, "iptu": 1750.0,
+    "descricao": "Loja de rua (Loja B) com 180 m² na Alameda Campinas, 656, Jardim Paulista, quase na esquina com a Al. Jaú e a apenas 2 quadras da Av. Paulista. Primeira locação. Frente de 8,86 m, em aclive. Piso elevado, 3 banheiros e depósito, previsão para instalação de ar-condicionado. Sem vaga, exceto vaga compartilhada com o condomínio, exclusiva para carga e descarga. Entregue sem instalação elétrica, sem iluminação e sem forro. Aluguel R$ 25.000/mês, condomínio R$ 450/mês e IPTU R$ 1.750/mês. Usos permitidos: comércio, serviços, restaurantes e cafés de pequeno porte (nR1-3). Por estar localizado embaixo de um empreendimento residencial, não podem ser atividades que gerem impacto ou incômodo à vizinhança residencial. Agende sua visita com a EVI Imóveis.",
+    "beneficios": []
+  },
+  // ===== 1USPSNT - Comercial - Jardim Paulista =====
+  {
+    "codigo": "1USPSNT",
+    "fotos": 4,
+    "titulo": "LOJA A - Loja de rua 120m² na Alameda Campinas, Jardim Paulista, a 2 quadras da Av. Paulista",
+    "negocio": "aluguel",
+    "tipo": "Comercial",
+    "regiao": "Zona Oeste",
+    "bairro": "Jardim Paulista",
+    "cidade": "São Paulo",
+    "area": 120.0, "quartos": 0, "suites": 0, "banheiros": 2, "vagas": 0,
+    "venda": 0, "aluguel": 20000.0, "condominio": 300.0, "iptu": 1170.0,
+    "descricao": "Loja de rua (Loja A) com 120 m² na Alameda Campinas, 656, Jardim Paulista, quase na esquina com a Al. Jaú e a apenas 2 quadras da Av. Paulista. Primeira locação. Frente de 6,94 m, com vitrine de vidro voltada para a rua. Piso elevado, 2 banheiros (um deles PCD) e acesso por rampa e escada com corrimão, previsão para instalação de ar-condicionado. Sem vaga, exceto vaga compartilhada com o condomínio, exclusiva para carga e descarga. Entregue sem instalação elétrica, sem iluminação e sem forro, pronta para receber o projeto do locatário. Aluguel R$ 20.000/mês, condomínio R$ 300/mês e IPTU R$ 1.170/mês. Usos permitidos: comércio, serviços, restaurantes e cafés de pequeno porte (nR1-3). Por estar localizado embaixo de um empreendimento residencial, não podem ser atividades que gerem impacto ou incômodo à vizinhança residencial. Agende sua visita com a EVI Imóveis.",
+    "beneficios": ["Acesso para deficientes"]
+  },
   // ===== CM1047 - Comercial - Vila Olímpia =====
   {
     "codigo": "CM1047",
