@@ -161,10 +161,10 @@ footer small{display:block;letter-spacing:3px;color:var(--gold);font-weight:700;
 
 <script>
 const WHATSAPP = "5511911297820";
-const fotos=[["g1","Sala"],["g2","Dormitório"],["g3","Área de serviço"],["g4","Armários da lavanderia"],["g5","Banheiro de serviço"],["g6","Hall de entrada"],["g7","Playground"],["g8","Garagem"]];
+const fotos=[["g1","Sala"],["g2","Sala"],["g3","Sala"],["g4","Espaço da sala"],["g5","Sala"],["g6","Entrada"],["g7","Corredor"],["g8","Corredor"],["g9","Dormitório"],["g10","Dormitório"],["g11","Dormitório"],["g12","Dormitório"],["g13","Dormitório"],["g14","Dormitório"],["g15","Dormitório"],["g16","Cozinha"],["g17","Cozinha"],["g18","Cozinha"],["g19","Cozinha"],["g20","Banheiro"],["g21","Banheiro"],["g22","Banheiro"],["g23","Banheiro"],["g24","Banheiro de serviço"],["g25","Banheiro"],["g26","Área de serviço"],["g27","Armários da lavanderia"],["g28","Área de serviço"],["g29","Hall de entrada"],["g30","Prédio"],["g31","Playground"],["g32","Prédio"],["g33","Garagem"]];
 const gal=document.getElementById('gal');
 document.getElementById('cnt').textContent=fotos.length;
-const secs={0:'Sala',1:'Dormitório',2:'Área de serviço e banheiro',5:'Áreas do prédio'};
+const secs={0:'Sala',8:'Dormitórios',15:'Cozinha',19:'Banheiros',25:'Área de serviço',28:'Áreas do prédio'};
 fotos.forEach(([f,c,w],i)=>{if(secs[i]){const t=document.createElement('div');t.style.cssText='grid-column:1/-1;font-family:"DM Serif Display",serif;font-size:24px;color:var(--g);border-bottom:2px solid var(--gold);padding-bottom:6px;margin:'+(i?'26px':'4px')+' 0 6px';t.textContent=secs[i];gal.appendChild(t)}const b=document.createElement('button');if(w)b.className='wide'+(w==2?' wide2':'');b.setAttribute('aria-label','Ampliar foto: '+c);b.innerHTML=`<img loading="lazy" src="img/${f}.jpg" alt="${c}"><span class="cap">${c}</span>`;b.onclick=()=>open(i);gal.appendChild(b)});
 const lb=document.getElementById('lb'),im=document.getElementById('lbimg'),cap=document.getElementById('lbcap');let cur=0;
 function show(){const [f,c]=fotos[cur];im.src=`img/${f}.jpg`;im.alt=c;cap.textContent=`${c} · ${cur+1}/${fotos.length}`}
