@@ -8,6 +8,130 @@
 */
 
 const IMOVEIS = [
+  // ===== 10O7SNT - Comercial - Sumaré =====
+  {
+    "codigo": "10O7SNT",
+    "fotos": 40,
+    "titulo": "Casa comercial para locação no Sumaré, 325 m² + terreno livre de 280 m², 22,5 m de frente na avenida",
+    "negocio": "aluguel",
+    "tipo": "Comercial",
+    "regiao": "Zona Oeste",
+    "bairro": "Sumaré",
+    "cidade": "São Paulo",
+    "area": 325, "quartos": 5, "suites": 0, "banheiros": 4, "vagas": 0,
+    "venda": 0, "aluguel": 19500, "condominio": 0, "iptu": 3456,
+    "descricao": "Casa comercial para locação na Av. Paulo VI, 136, no Sumaré, alugada junto com o terreno livre ao lado. São 580 m² de terreno no total e 22,5 m de frente para a avenida, o que dá visibilidade e espaço para a sua operação.\n\nA CASA\n• 325 m² construídos, em terreno de 300 m²\n• Frente de 11,5 m\n• Pintada e com tudo funcionando\n• Área externa ampla e arborizada\n\nAMBIENTES E ÁREA EXTERNA\n• Salões e salas amplas, com boa iluminação\n• Cozinha com bancada e armários\n• Banheiros e área de serviço\n• Quadra com arquibancada e pátio arborizado\n• Sacadas e escada externa de acesso\n• Cerca elétrica e interfone com vídeo\n\nO TERRENO AO LADO\n• 280 m² livres\n• Frente de 11 m\n\nUSO COMERCIAL\nImóvel com uso comercial no cadastro da Prefeitura. A combinação de casa e terreno permite organizar a área de atendimento e a área externa conforme a necessidade do seu negócio.\n\nVALORES\n• Aluguel: R$ 19.500 por mês (casa e terreno juntos)\n• IPTU 2025: R$ 41.471 por ano, somando os dois (cerca de R$ 3.456 por mês), por conta do inquilino\n\nAgende uma visita para conhecer o imóvel.",
+    "beneficios": [
+      "Área de serviço",
+      "Armário embutido",
+      "Escada",
+      "Interfone",
+      "Quintal",
+      "Sala grande"
+    ]
+  },
+  // ===== FJA383 - Apartamento - Cerqueira César =====
+  {
+    "codigo": "FJA383",
+    "fotos": 40,
+    "titulo": "Apartamento mobiliado 90 m² nos Jardins, 2 suítes, 2 vagas, home office e lazer completo no 4º andar",
+    "negocio": "aluguel",
+    "tipo": "Apartamento",
+    "regiao": "Centro / Jardins",
+    "bairro": "Cerqueira César",
+    "cidade": "São Paulo",
+    "area": 90, "quartos": 2, "suites": 2, "banheiros": 2, "vagas": 2,
+    "venda": 0, "aluguel": 8500, "condominio": 1990, "iptu": 600,
+    "descricao": "Apartamento mobiliado para alugar nos Jardins, no bairro Cerqueira César, em São Paulo, com 90 m² de área útil, 2 quartos (2 suítes), 2 banheiros e 2 vagas de garagem. Fica a 2 quadras do metrô Consolação, no 4º andar, de frente, com apenas 4 apartamentos por andar.\n\nMORE E TRABALHE SEM SAIR DE CASA\nO grande diferencial é o home office com entrada comercial separada. Um dos quartos suíte foi convertido em escritório, com estação de trabalho, para você receber e trabalhar com privacidade, sem misturar com a área íntima.\n\nQUARTOS E BANHEIROS\n• 2 quartos, sendo 2 suítes (1 convertida em escritório)\n• 2 banheiros com box de vidro e armários\n• Suíte principal com cama king size, TV e armário embutido com portas espelhadas\n\nAMBIENTES\n• 90 m² bem distribuídos, entregues mobiliados\n• Sala de estar com sofá e painel com TV\n• Sala de jantar integrada, com teto rebaixado em gesso\n• Sacada com banheira de hidromassagem\n• Vista arborizada da sacada\n• Cozinha completa, com armários, fogão cooktop e coifa\n• Área de serviço com lava e seca\n• Ar-condicionado inverter em todos os ambientes\n• 2 vagas na garagem, com manobrista\n\nLAZER E INFRAESTRUTURA DO CONDOMÍNIO\n• Piscina coberta\n• Academia equipada\n• Sauna\n• Jacuzzi\n• Salão de festas\n• Salão gourmet\n• Sala de reunião com Wi-Fi\n• Jardim\n• Hall de entrada e entrada de serviço\n\nSEGURANÇA\nO condomínio conta com sistema moderno de segurança e biometria nos ambientes.\n\nVALORES\n• Aluguel: R$ 8.500 por mês\n• Condomínio: R$ 1.990\n• IPTU: R$ 600\n\nPARA QUEM É\nIdeal para profissionais que atendem ou trabalham em casa e querem separar o escritório da moradia, e para quem busca um apartamento pronto para morar nos Jardins, com lazer no próprio condomínio e o metrô por perto.\n\nAgende sua visita e conheça o apartamento.",
+    "beneficios": [
+      "Mobiliado",
+      "Escritório",
+      "Ar-condicionado",
+      "Varanda",
+      "Hidromassagem",
+      "Ambientes integrados",
+      "Área de serviço",
+      "Armário embutido no quarto",
+      "Armário na cozinha",
+      "Armário no banheiro",
+      "Box blindex",
+      "Carpete",
+      "Fogão",
+      "Gesso - Sanca - Teto Rebaixado",
+      "Móvel planejado",
+      "Sala de jantar",
+      "Piscina coberta",
+      "Academia",
+      "Sauna",
+      "Salão de festas",
+      "Espaço gourmet",
+      "Sala de reunião",
+      "Jardim",
+      "Área de lazer",
+      "Espaço verde / Parque",
+      "Hall de entrada",
+      "Entrada de serviço"
+    ]
+  },
+  // ===== UJ6383 - Apartamento - Consolação =====
+  {
+    "codigo": "UJ6383",
+    "fotos": 5,
+    "titulo": "Apartamento para alugar na Rua Bela Cintra, 200 m², 3 quartos, 1 suíte e 2 vagas - Consolação",
+    "negocio": "aluguel",
+    "tipo": "Apartamento",
+    "regiao": "Centro / Jardins",
+    "bairro": "Consolação",
+    "cidade": "São Paulo",
+    "area": 200, "quartos": 3, "suites": 1, "banheiros": 4, "vagas": 2,
+    "venda": 0, "aluguel": 16000, "condominio": 5792, "iptu": 1820,
+    "descricao": "Apartamento de 200 m² para alugar na Rua Bela Cintra, na Consolação, com 3 quartos, sendo 1 suíte, 4 banheiros e 2 vagas.\n\nCARACTERÍSTICAS\n• Sala ampla, com janelas grandes, vista arborizada e piso de madeira\n• Banheiro com banheira e box de vidro\n• Quarto de serviço e dependência de empregados\n• Condomínio protegido por grades\n\nVALORES\n• Aluguel: R$ 16.000 por mês\n• Condomínio: R$ 5.792 por mês\n• IPTU: R$ 1.820 por mês\n\nAgende sua visita com a EVI Imóveis.",
+    "beneficios": [
+      "Sala grande",
+      "Janela grande",
+      "Piso de madeira",
+      "Banheira",
+      "Dependência de empregados",
+      "Quarto de serviço"
+    ]
+  },
+  // ===== 1Q6RSNT - Comercial - Jardim Paulista =====
+  {
+    "codigo": "1Q6RSNT",
+    "fotos": 12,
+    "titulo": "Loja térrea de rua com 100 m², vitrine e 2 banheiros para locação - Pamplona, 1011 - Jardim Paulista",
+    "negocio": "aluguel",
+    "tipo": "Comercial",
+    "regiao": "Centro / Jardins",
+    "bairro": "Jardim Paulista",
+    "cidade": "São Paulo",
+    "area": 100, "quartos": 0, "suites": 0, "banheiros": 2, "vagas": 0,
+    "venda": 0, "aluguel": 9000, "condominio": 0, "iptu": 2100,
+    "descricao": "Loja térrea de rua com 100 m² de área útil, na Rua Pamplona, 1011, no bairro Jardim Paulista, disponível para locação.\n\nO imóvel tem excelente localização, em região de grande circulação de pedestres e veículos, próxima à Avenida Paulista. A loja é térrea, com fachada de vitrine de vidro e excelente visibilidade comercial. O espaço tem pé-direito alto e 2 banheiros, e é ideal para diversos segmentos de comércio e serviços.\n\nCARACTERÍSTICAS\n• Loja térrea de rua\n• Área útil de 100 m²\n• Fachada com vitrine de vidro\n• Pé-direito alto\n• 2 banheiros\n\nVALORES\n• Aluguel: R$ 9.000 por mês\n• Condomínio: isento\n• IPTU: R$ 2.100 por mês\n\nAgende sua visita com a EVI Imóveis.",
+    "beneficios": [
+      "Pé direito alto"
+    ]
+  },
+  // ===== 1H6I383 - Comercial - Cerqueira César =====
+  {
+    "codigo": "1H6I383",
+    "fotos": 9,
+    "titulo": "Salão comercial de 150 m² na garagem para locação ou venda - Rua Haddock Lobo 1.244, Cerqueira César",
+    "negocio": "ambos",
+    "tipo": "Comercial",
+    "regiao": "Centro / Jardins",
+    "bairro": "Cerqueira César",
+    "cidade": "São Paulo",
+    "area": 150, "quartos": 0, "suites": 0, "banheiros": 0, "vagas": 0,
+    "venda": 1500000, "aluguel": 8000, "condominio": 1820, "iptu": 0,
+    "descricao": "Salão comercial de 150 m² na garagem da Rua Haddock Lobo, 1.244, em Cerqueira César, disponível para locação ou venda.\n\nO espaço fica na garagem, tem acesso independente e entrada privativa pela rampa da garagem. É amplo, aberto e super bem localizado, adaptável a várias atividades, e conta com acesso ao banheiro do térreo.\n\nCARACTERÍSTICAS\n• Área útil de 150 m²\n• Entrada privativa pela rampa da garagem\n• Acesso independente\n• Acesso ao banheiro do térreo\n• Piso frio em tom cinza\n• Paredes brancas\n• Teto em laje de concreto\n• Divisórias com porta\n• Bancada com pia\n• Quadro elétrico instalado\n• Portão de grade\n• Rampa e acesso para deficientes\n\nVALORES\n• Locação: R$ 8.000 por mês\n• Venda: R$ 1.500.000\n• Condomínio: R$ 1.820 por mês\n• IPTU: 10 parcelas de R$ 2.234,56\n\nAgende sua visita com a EVI Imóveis.",
+    "beneficios": [
+      "Laje",
+      "Piso frio",
+      "Possui divisória",
+      "Acesso para deficientes"
+    ]
+  },
   // ===== 19FVSNT - Comercial - Jardim Paulista =====
   {
     "codigo": "19FVSNT",
@@ -109,7 +233,7 @@ const IMOVEIS = [
     "bairro": "Sumarezinho",
     "cidade": "São Paulo",
     "area": 130.0, "quartos": 0, "suites": 0, "banheiros": 2, "vagas": 0,
-    "venda": 0, "aluguel": 6800.0, "condominio": 0, "iptu": 260.0,
+    "venda": 0, "aluguel": 8300, "condominio": 0, "iptu": 260.0,
     "descricao": "Loja de 130 m² na Rua Heitor Penteado, no Sumarezinho, com sala grande, sala pequena, copa, 2 banheiros e quintal. Tem piso frio, porcelanato, ar-condicionado, divisória, armário na cozinha e janela de alumínio.",
     "beneficios": ["Quintal", "Piso frio", "Sala grande", "Ar-condicionado", "Divisória", "Sala pequena", "Copa", "Janela de alumínio", "Armário na cozinha", "Porcelanato"]
   },
@@ -456,8 +580,7 @@ const IMOVEIS = [
     "suites": 0,
     "banheiros": 3,
     "vagas": 32,
-    "venda": 0,
-    "aluguel": 44500.0,
+    "venda": 0, "aluguel": 38000,
     "condominio": 0.0,
     "iptu": 2200.0,
     "descricao": "Loja comercial térrea com mezanino, de frente para a Rua João Moura, no Edifício Península (Trisul), em uma das regiões mais valorizadas da Vila Madalena. São 291,72 m² privativos em dois pavimentos, com pé-direito alto, ambientes integrados, janelas amplas e fachada ativa com acesso direto pela calçada. Mezanino com acesso por escada e plataforma elevatória, 3 banheiros (um acessível) e 32 vagas compartilhadas do edifício. Ideal para restaurante, bar, cafeteria, academia, estúdio, clínica, showroom ou varejo. Entregue em estado bruto, permitindo adaptação ao projeto do locatário.",
@@ -1474,8 +1597,7 @@ const IMOVEIS = [
     "suites": 1,
     "banheiros": 3,
     "vagas": 0,
-    "venda": 0,
-    "aluguel": 9500.0,
+    "venda": 0, "aluguel": 8600,
     "condominio": 1600.0,
     "iptu": 220.0,
     "descricao": "Opção moderna ☀️ Ambientes amplos, claros e bem iluminados🪵 Piso em madeira/laminado🛋️ Sala espaçosa e confortável🍽️ Cozinha com armários🚿 Banheiros com box de vidro👗 Armários planejados/closet🔥 Aquecedor a gásA poucos minutos da Avenida Paulista, do metrô Oscar Freire, da Rua Oscar Freire, de mercados, lojas, restaurantes e serviços. Também fica próximo ao Colégio Objetivo e em uma região extremamente valorizada, prática e elegante.✨ Um endereço excelente para quem busca conforto, localização e qualidade de vida em um dos melhores pontos de São Paulo.📍 Alameda Lorena, 1360. Apartamento amplo, claro e muito bem localizado, em um dos pontos mais desejados de São Paulo. Localização privilegiada, próxima à Rua Oscar Freire, metrô Oscar Freire, Avenida Paulista, mercados, farmácias, cafés, restaurantes, lojas e serviços de alto padrão.🍽️ Região cercada por ótimas opções gastronômicas☕ Cafés e padarias a poucos minutos🛍️ Próximo às lojas e boutiques da Oscar Freire🚇 Fácil acesso ao metrô Oscar Freire🏫 Próximo ao Colégio Objetivo🌿 No meio do Jardim Paulista",
@@ -1729,8 +1851,7 @@ const IMOVEIS = [
     "suites": 2,
     "banheiros": 4,
     "vagas": 4,
-    "venda": 1350000.0,
-    "aluguel": 4800.0,
+    "venda": 1800000, "aluguel": 4500,
     "condominio": 2100.0,
     "iptu": 530.0,
     "descricao": "Excelente casa térrea localizada no Condomínio Parque das Vertentes, em Serra Negra, ideal para quem busca conforto, espaço, segurança e contato com a natureza. Com 600 m², o imóvel possui ambientes amplos, bem distribuídos, arejados e iluminados. São 4 dormitórios, sendo 2 suítes, além de 4 banheiros, sala espaçosa, cozinha ampla com armários, despensa, área de serviço, lavanderia e quarto de empregada. A área externa oferece um agradável jardim frontal, varanda, espaço gourmet com churrasqueira e forno de pizza, além de espaço suficiente para receber familiares e amigos com conforto. O imóvel também conta com 4 vagas de estacionamento. O condomínio fechado oferece uma estrutura completa de lazer e segurança, incluindo piscinas adulto, infantil e aquecida, academia, sauna, salão de festas, espaço gourmet, playground, quadras de tênis, squash e poliesportiva, campo de futebol, áreas verdes, praça, horta, pomar, espaço pet e estacionamento para visitantes. Conta ainda com portaria, guarita, câmeras, circuito de segurança, ronda e vigilância, além de acesso para pessoas com deficiência, bicicletário, gerador elétrico, reservatório de água e poço artesiano. Uma excelente oportunidade para morar com tranquilidade, conforto e qualidade de vida em um dos condomínios mais completos de Serra Negra.",
