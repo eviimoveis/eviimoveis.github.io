@@ -67,7 +67,9 @@
           });
         },
       });
-      ScrollTrigger.refresh();
+      // só na primeira vez: ao filtrar, o refresh devolveria a página para onde estava
+      // (atrapalhando a rolagem até o resultado); os gatilhos novos já se calculam sozinhos
+      if (!rapido) ScrollTrigger.refresh();
     };
     let agendado = null;
     const obs = new MutationObserver(() => {

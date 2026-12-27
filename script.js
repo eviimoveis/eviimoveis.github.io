@@ -2,6 +2,7 @@
 
 const WHATSAPP = "5511911297820"; // (11) 91129-7820
 const URL_SITE = "https://eviimoveis.github.io/";
+const ICONE_COMPARTILHAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
 const PASTA_FOTOS = "fotos/";
 const EXTENSOES = ["webp", "jpg", "jpeg", "png"]; // .webp primeiro: é o formato das fotos do ZAP
 const MAX_FOTOS = 40; // até CODIGO, CODIGO-2 ... CODIGO-40
@@ -83,7 +84,11 @@ function precoDe(imovel) {
   return imovel[campo] || 0;
 }
 
+// texto sem acentos e em minúsculas, para a busca achar "pompeia" em "Vila Pompéia"
+const normalizar = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
 function filtrar() {
+  const busca = normalizar($("f-busca").value);
   const f = {
     regiao: $("f-regiao").value, bairro: $("f-bairro").value, tipo: $("f-tipo").value,
     pMin: +$("f-preco-min").value || 0, pMax: +$("f-preco-max").value || Infinity,
@@ -91,7 +96,9 @@ function filtrar() {
   };
   const usaPreco = f.pMin > 0 || f.pMax < Infinity;
   let lista = IMOVEIS.filter((i) =>
-    (negocioAtual === "todos" || i.negocio === negocioAtual) &&
+    // com busca digitada, procura em todas as abas (o cliente pode não saber se é venda ou aluguel)
+    (busca || negocioAtual === "todos" || i.negocio === negocioAtual) &&
+    (!busca || [i.codigo, i.bairro, i.titulo, i.cidade].some((c) => normalizar(c).includes(busca))) &&
     (!f.regiao || i.regiao === f.regiao) &&
     (!f.bairro || i.bairro === f.bairro) &&
     (!f.tipo || i.tipo === f.tipo) &&
@@ -158,6 +165,12 @@ function criarCard(i) {
   const foto = criarFoto(i, i.codigo, true);
   carregarFoto(foto.img, i.codigo);
   foto.div.onclick = () => abrirDetalhe(i);
+  const compartilharFoto = document.createElement("button");
+  compartilharFoto.className = "compartilhar-foto";
+  compartilharFoto.setAttribute("aria-label", `Compartilhar o imóvel ${i.codigo}`);
+  compartilharFoto.innerHTML = ICONE_COMPARTILHAR;
+  compartilharFoto.onclick = (e) => { e.stopPropagation(); compartilhar(i); };
+  foto.div.append(compartilharFoto);
   card.append(foto.div);
 
   const corpo = document.createElement("div");
@@ -310,10 +323,14 @@ function abrirDetalhe(i) {
     <h2>${escapar(i.titulo)}</h2>
     <div class="precos">${htmlPrecos(i)}</div>
     <div class="infos">${htmlInfos(i)}</div>
-    <a class="botao botao--whats" href="${linkWhats(i)}" target="_blank" rel="noopener">Tenho interesse – chamar no WhatsApp</a>
+    <div class="detalhe__acoes">
+      <a class="botao botao--whats" href="${linkWhats(i)}" target="_blank" rel="noopener">Tenho interesse – chamar no WhatsApp</a>
+      <button type="button" class="botao botao--compartilhar">${ICONE_COMPARTILHAR} Compartilhar</button>
+    </div>
     ${i.beneficios.length ? `<h3 class="detalhe__secao">Características (${i.beneficios.length})</h3>${htmlCaracteristicas(i)}` : ""}
     <h3 class="detalhe__secao">Descrição</h3>
     <p class="descricao">${escapar(i.descricao)}</p>`;
+  corpo.querySelector(".botao--compartilhar").onclick = () => compartilhar(i);
   c.append(corpo);
   $("detalhe").showModal();
   $("detalhe").scrollTop = 0;
@@ -378,6 +395,18 @@ document.querySelectorAll(".aba").forEach((b) => (b.onclick = () => trocarAba(b.
 /* ---------- Eventos ---------- */
 $("f-regiao").addEventListener("change", () => { atualizarBairros(); renderizar(); });
 ["f-bairro", "f-tipo", "f-valor-de", "f-ordem"].forEach((id) => $(id).addEventListener("change", renderizar));
+$("f-busca").addEventListener("input", renderizar);
+// Enter / "buscar" no teclado do celular: fecha o teclado e rola até o resultado
+$("f-busca").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  e.target.blur();
+  // espera o teclado do celular fechar e rola até a lista (descontando o topo fixo)
+  setTimeout(() => {
+    const topo = $("resultado").getBoundingClientRect().top + window.scrollY - 130;
+    window.scrollTo({ top: Math.max(0, topo), behavior: "smooth" });
+  }, 450); // espera também o recálculo das animações, que devolve a rolagem para onde estava
+});
 ["f-preco-min", "f-preco-max", "f-area-min", "f-area-max"].forEach((id) => $(id).addEventListener("input", renderizar));
 $("limpar").onclick = () => { $("filtros").reset(); atualizarBairros(); renderizar(); };
 
@@ -436,6 +465,55 @@ async function iniciar() {
   abrirPeloLink();
 }
 iniciar();
+
+/* ---------- Compartilhar um imóvel ---------- */
+const linkDoImovel = (i) => `${URL_SITE}#imovel-${encodeURIComponent(i.codigo)}`;
+
+function textoDoImovel(i) {
+  const precos = [];
+  if (i.venda) precos.push(`Venda ${reais(i.venda)}`);
+  if (i.aluguel) precos.push(`Aluguel ${reais(i.aluguel)}/mês`);
+  return `${i.titulo}\n${i.tipo} · ${i.bairro} · ${m2(i.area)}${precos.length ? "\n" + precos.join(" · ") : ""}\nCód. ${i.codigo} – EVI Imóveis`;
+}
+
+async function compartilhar(i) {
+  const url = linkDoImovel(i);
+  const texto = textoDoImovel(i);
+  // celular: abre a lista de apps do próprio aparelho (WhatsApp, Instagram, e-mail...)
+  if (navigator.share) {
+    try { await navigator.share({ title: i.titulo, text: texto, url }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  // computador: copia o link e oferece enviar pelo WhatsApp
+  let copiou = false;
+  try { await navigator.clipboard.writeText(url); copiou = true; } catch (e) {}
+  avisoCompartilhar(i, url, texto, copiou);
+}
+
+function avisoCompartilhar(i, url, texto, copiou) {
+  let el = $("aviso-compartilhar");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "aviso-compartilhar";
+    el.className = "aviso-compartilhar";
+    el.setAttribute("role", "status");
+    // fica dentro da janela aberta (se houver), senão no corpo da página
+    document.body.append(el);
+  }
+  const alvo = document.querySelector("dialog[open]") || document.body;
+  if (el.parentElement !== alvo) alvo.append(el);
+  el.innerHTML = `
+    <span>${copiou ? "✓ Link do imóvel copiado" : "Link do imóvel:"}</span>
+    ${copiou ? "" : `<input class="aviso-compartilhar__link" readonly value="${escapar(url)}">`}
+    <a class="botao botao--whats" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(texto + "\n" + url)}">Enviar pelo WhatsApp</a>
+    <button type="button" class="aviso-compartilhar__fechar" aria-label="Fechar">✕</button>`;
+  el.querySelector(".aviso-compartilhar__fechar").onclick = () => el.classList.remove("aviso-compartilhar--visivel");
+  const campo = el.querySelector(".aviso-compartilhar__link");
+  if (campo) { campo.focus(); campo.select(); }
+  el.classList.add("aviso-compartilhar--visivel");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("aviso-compartilhar--visivel"), 8000);
+}
 
 /* ---------- Link direto para um imóvel (#imovel-CODIGO) ---------- */
 function abrirPeloLink() {
