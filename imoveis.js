@@ -1263,11 +1263,11 @@ const IMOVEIS = [
     "area": 620,
     "quartos": 0,
     "suites": 0,
-    "banheiros": 12,
+    "banheiros": 8,
     "vagas": 8,
     "venda": 7500000,
     "aluguel": 40000,
-    "condominio": 5215.0,
+    "condominio": 2685,
     "iptu": 0.0,
     "descricao": "Localizado na Avenida Pompéia, em uma das regiões mais valorizadas e estratégicas da Zona Oeste de São Paulo, este conjunto comercial reúne duas operações independentes que podem ser utilizadas de forma integrada, formando um amplo espaço corporativo com aproximadamente 620 m² de área privativa. Inserido no moderno empreendimento Botaní Pompéia, o imóvel está próximo ao Allianz Parque, Shopping Bourbon, SESC Pompéia, Vila Madalena e aos principais eixos de mobilidade da cidade. O espaço oferece grande flexibilidade para empresas que buscam uma operação de maior porte, permitindo ocupação unificada ou segmentada conforme a necessidade do negócio. A configuração contempla amplas áreas de atendimento, showroom, escritórios, clínicas, educação, academias, mercados premium, centros de inovação, coworkings ou sedes corporativas. O conjunto conta com múltiplos acessos independentes, elevadores exclusivos, fachadas ativas voltadas para diferentes frentes do empreendimento e excelente exposição de marca. Com arquitetura contemporânea, pé-direito elevado, grandes panos de vidro e infraestrutura moderna, o imóvel proporciona ambientes versáteis, iluminados e com forte presença institucional. Além disso, está inserido em um condomínio novo, cercado por um público qualificado, alta densidade residencial e intenso fluxo diário de pessoas. Uma oportunidade única para empresas que buscam visibilidade, localização estratégica e uma operação de grande escala em um dos endereços mais desejados da Zona Oeste de São Paulo. Agende uma visita e conheça o potencial completo deste espaço exclusivo.",
     "beneficios": [
